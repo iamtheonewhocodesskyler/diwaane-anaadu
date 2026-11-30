@@ -11,7 +11,7 @@
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
 
-   <title>Document</title>
+   <title>solarkishan</title>
    <style>
 
       @keyframes wiggleSettle {
@@ -130,7 +130,10 @@
          left: 0;
          translate: -30% -30%;
          pointer-events: none;
-         animation: solar-glow 1s ease-in-out 2 alternate forwards;
+      }
+
+      .sun.animate {
+         animation: solar-glow 2s ease-in-out 2 alternate forwards;
       }
 
       .guitar {
@@ -303,6 +306,7 @@
    const introText = document.querySelector('#intro');
    const revealer = document.querySelector('#revealer');
    const introButton = document.querySelector('#intro-button');
+   const sun = document.querySelector('.sun');
    const random = (min, max) => (Math.random() * (max - min) + min)
 
 
@@ -455,9 +459,19 @@
 
       await trollButtonSection();
 
+      const code = prompt("What is the 6 digit number I use everywhere?")
+
+      if (code != "301109") {
+         alert("blehh gand marao aap ya try again :P")
+         window.location.reload();
+         return;
+      }
+
       introButton.classList.add("hidden");
       container.classList.add('visible');
       card.classList.remove('hidden');
+      sun.classList.add('animate')
+      
 
 
       letters.forEach((letter) => {
