@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+
+   <title>Document</title>
+   <style>
+
+      @keyframes wiggleSettle {
+         0%   { rotate: 0deg; }
+         20%  { rotate: calc(var(--angle) + 14deg); }
+         40%  { rotate: calc(var(--angle) - 10deg); }
+         60%  { rotate: calc(var(--angle) + 6deg); }
+         80%  { rotate: calc(var(--angle) - 3deg); }
+         100% { rotate: var(--angle); }
+      }
+
+      @keyframes solar-glow {
+         0% {
+            filter:
+               drop-shadow(0 0 12px rgba(255, 220, 80, 0.7))
+               drop-shadow(0 0 28px rgba(255, 140, 0, 0.4))
+               brightness(1);
+               transform: scale(1);
+            }
+         
+         100% {
+            filter:
+               drop-shadow(0 0 22px rgba(255, 235, 120, 0.95))
+               drop-shadow(0 0 55px rgba(255, 120, 0, 0.75))
+               brightness(1.12);
+            transform: scale(1.04);
+         }
+      }
+      /* @keyframes fadeInOut {
+         0% {
+            display: block;
+            opacity: 0;
+         }
+         50% {
+           opacity: 1;
+         }
+         75% {
+           opacity: 1;
+         }
+         100% {
+           opacity: 0;
+         }
+      } */
+
+      body {
+         /* visibility: hidden !important; */
+         overflow-x: clip;
+         font-family: "Patrick Hand SC", cursive;
+         font-weight: 400;
+         font-style: normal;
+      }
+
+      body::before {
+         content: '';
+
+      }
+      .container { 
+         background-image: url("image.png");
+         background-size: 300px auto;
+         background-repeat: repeat;
+         display: flex;
+         justify-content: center;
+         height: 100vh;
+         align-items: center;
+         visibility: hidden;
+      }
+
+      .card {
+         position: relative;
+         width: 50%;
+         height: 90%;
+         isolation: isolate;
+         display: flex;
+         flex-direction: column;
+         /* gap: 0px; */
+      }
+
+      .card::before {
+         content: '';
+         position: absolute;
+         inset: 0;
+         background-image: url("polka.png");
+         background-size: 100px auto;
+         background-repeat: repeat;
+         opacity: 0.9;
+         z-index: -1;
+      }
+      .anaadu {
+         display: flex;
+         flex-direction: row;
+         justify-content: center;
+      }
+
+      .anaadu img {
+         width: 100px;
+         height: auto;
+         --angle: 0deg;
+         animation: wiggleSettle 0.8s ease-out forwards;
+         pointer-events: none;
+      }
+
+      .anaadu img:nth-child(1) {
+         transform: scale(1.3);
+      }
+
+      .anaadu img:nth-child(4)  {
+         transform: scale(1.1);
+      }
+
+      .sun {
+         position: absolute;
+         width: 75px;
+         rotate: -25deg;
+         height: auto;
+         top: 0;
+         left: 0;
+         translate: -30% -30%;
+         pointer-events: none;
+         animation: solar-glow 1s ease-in-out 2 alternate forwards;
+      }
+
+      .guitar {
+         position: absolute;
+         width: 150px;
+         height: auto;
+         bottom: 0;
+         right: 0;
+         rotate: 8deg;
+         translate: 50% 10%;
+         transition: transform 0.3s ease; 
+      }
+      .guitar:hover {
+         transform: scale(1.1);
+         cursor: pointer;
+      }
+
+      .cat-words {
+         content: 'yellow';
+      }
+
+      .content { 
+         flex: 1;
+         padding: 32px;
+         font-size: 26px;
+         color: rgb(120, 124, 98);
+         display: flex;
+         flex-direction: column;
+      }
+
+      .text { 
+         flex: 1;
+         white-space: pre-line;
+         line-height: 1.3;
+      }
+
+      .best {
+         width: 200px;
+         height: 200px;
+         border-radius: 50%;
+      }
+
+      .hidden {
+         display: none;
+      }
+
+      .placeholder-video {
+         background-color: black;
+         width: 200px;
+         height: 200px;
+         border-radius: 50%;
+      }
+
+      .side-stuff {
+         display: flex;
+         flex-direction: row;
+         gap: 32px;
+      }
+
+      .vintage-button {
+         border-radius: 0px;
+         font-family: 'Pixelify Sans', sans-serif; 
+         font-weight: 700;
+         font-size: 24px;
+         -webkit-font-smoothing: none;
+         -moz-osx-font-smoothing: grayscale;
+         font-smooth: never;
+      }
+
+      .vintage-button:hover {
+         cursor: pointer;
+      }
+
+      .intro-text {
+         font-family: 'Pixelify Sans', sans-serif; 
+         visibility: visible;
+         opacity: 0;
+         font-size: 64px;
+      }
+
+      #intro-button {
+         position: absolute;
+         visibility: visible;
+      }
+
+      .visible {
+         visibility: visible;
+      }
+
+      /* .intro-text.animate { 
+         animation: fadeInOut 4s ease-in-out forwards;
+         animation-delay: 3s;
+      } */
+/* 
+
+      #ladyanaadi {
+         font-size: 32px;
+         offset-rotate: auto 90deg;
+      } */
+   </style>
+</head>
+<body>
+   <!-- <div id="ladyanaadi">🐞</div> -->
+   <div class="container">
+      <div class="intro-text animate" id="intro"></div>
+      <button class="vintage-button hidden" id="intro-button">button</button>
+      <div class="card hidden">
+         <img src="sun.png" class="sun">
+         <div class="anaadu">
+            <img src="a1.png" alt="a">
+            <img src="n.png" alt="a">
+            <img src="a2.png" alt="a">
+            <img src="a3.png" alt="a">
+            <img src="d.png" alt="a" >
+            <img src="u.png" alt="a" >
+         </div>
+         <div class="content">
+            <div class="text">
+               Hello aarna,
+               I love you so, so, so much Aarna Thakur my sweet, my love, my baby, my darling. You mean the whole world to me. And today marks the four months of you meaning that to me.
+               You're a gift to this world. The energy, the light that you bring. A gift that is so precious to me. So precious to me, but just as much precious on its own. 
+               I wanted to do so much stuff for here for you, my jaan but I could only manage this in time since yesterday :P
+               I mean what can we say but laugh? That's what we do.
+               That's what we always do.
+               And that's what we will keep doing, for years to come.
+               I love you. I love you. I love, love, love you.
+            </div>
+            <div>
+               Yours, Prabhav 
+            </div>
+            <!-- <div class="side-stuff">
+               <div class="hidden">
+                  <video class="best hidden" id="best-camera" autoplay></video>
+                  <div class="placeholder-video">
+            
+                  </div>
+               </div>
+               <div>
+                  <button class="vintage-button" id="revealer">button</button>
+               </div>
+            </div> -->
+         </div>
+         <img src="guitarcat.png" class="guitar">
+      </div>
+   </div>
+</body>
+<script>
+   // const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+   // const lady = document.querySelector("#ladyanaadi");
+   // async function ladybug() {
+   //    const move1 = lady.animate (
+   //       [
+   //          { offsetDistance: '0%' },
+   //          { offsetDistance: '40%' }
+   //       ],
+   //       {
+   //          duration: 2500,
+   //          easing: 'ease-in-out',
+   //          fill: 'forwards'
+   //       }
+   //    )
+   //    await move1.finished;
+
+   // }
+   const billiAudio = new Audio("billi.mp3");
+   const letters = document.querySelectorAll(".anaadu img");
+   const guitarCat = document.querySelector('.guitar');
+   const card = document.querySelector('.card');
+   const container = document.querySelector('.container');
+   const introText = document.querySelector('#intro');
+   const revealer = document.querySelector('#revealer');
+   const introButton = document.querySelector('#intro-button');
+   const random = (min, max) => (Math.random() * (max - min) + min)
+
+
+   let playingCat = false;
+   billiAudio.addEventListener('ended', (e) => {
+      guitarCat.src = "guitarcat.png"
+   })
+
+   guitarCat.addEventListener('click', (e) => {
+      if (!playingCat) {
+         billiAudio.play();
+         playingCat = true;
+         guitarCat.src = "guitarcatgrin.png"
+      } else {
+         billiAudio.pause();
+         playingCat = false;
+         guitarCat.src = "guitarcat.png"
+      }
+   })
+
+
+   const fadeInOutKeyframes = [
+         { opacity: 0, offset: 0 },    // 0%
+         { opacity: 1, offset: 0.5 },  // 50%
+         { opacity: 1, offset: 0.75 }, // 75%
+         { opacity: 0, offset: 1 }     // 100%
+   ];
+
+   let introTextAnimate;
+
+   const fadeInParams = (delay, duration) => (
+      {
+         duration: duration,
+         easing: 'ease-in-out',
+         fill: 'forwards',
+         delay: delay
+      }
+   )
+
+   async function fadeText(text, delay=0, duration=5000) {
+      console.log("Staring with", text);
+      
+      // if (introTextAnimate) {
+      //    console.log("Previous over now animating with", text);
+
+      // } else {
+      //    console.log("Oh brother it is not")
+      // }
+      introText.textContent = text;
+      introTextAnimate = introText.animate(fadeInOutKeyframes, fadeInParams(delay, duration))
+
+      await introTextAnimate.finished;
+   }
+
+
+
+
+   async function startIntro() {
+      await fadeText("Hello...", 3000);
+      await fadeText("Welcome to...");
+      await fadeText("Jaan-E-Mahubat-Anaadu", 0, 10000);
+      await fadeText("wait where did the website go", 4000);
+      await fadeText("fuck...");
+      await fadeText("here maybe this button might help...");
+   }
+
+   function shuffle(array) {
+         for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+         }
+         return array;
+      }
+
+
+   
+   function trollButtonSection () {
+      return new Promise((resolve) => {
+         const maxTroll = Math.floor(random(11, 31)); 
+         console.log("We will do", maxTroll);
+
+         let trollCount = 0;
+         const introWidth = introButton.offsetWidth;
+         const introHeight = introButton.offsetHeight;
+         let messages = [
+            "blehh :P",
+            "HAHAHHAHAH",
+            "anaadi anaadi anaadi",
+            "gopu :P",
+            "here",
+            "idhar andhi",
+            "naya chashma lele",
+            "chor",
+            "here jaanu",
+            "jaanu meri paanu paanu",
+            "jaane meri jaaneman",
+            "idhar aao yaar",
+            "😛😛😛",
+            "mouse kharab to ni hogya?",
+            "kya hogya icse",
+            "bjp ka diaper hi pehen tu",
+            "losseerrrrrr",
+            "aankh to kharab thi hi haath bhi hogye?",
+            "lagta he dada dadi ka asar",
+            "you really are my anaadu",
+            "i love you",
+            "noooobooooo",
+            "thak to nahi gayi baby?",
+            "kissie lele aja",
+            "#skillissue",
+            "ye shakal dikhaegi shalu maam ko?",
+            "ye shakal dikhaegi pawan sir pol sci ko?",
+            "ye shakal dikhaegi vartika didi ko?",
+            "ye shakal dikhaegi surendra maam ko?",
+            "ye shakal dikhaegi vijender sir ko?",
+            "ye shakal dikhaegi kishu ko?",
+            "AA NA PLEASE ☹️☹️☹️",
+            "mere paas nahi aa rahe aap 💔💔",
+            "me ro dunga",
+            "\'teri aisi ki taisi\'",
+            "kya hogya minerju",
+            "hi baby"
+         ]
+         shuffle(messages);
+         const handleHover = () => {
+            if (trollCount == maxTroll) {
+               introButton.innerText = "okay okay okay you win...";
+               introButton.removeEventListener('mouseenter', handleHover);
+               introButton.addEventListener('click', () => { resolve() });
+               return;
+            }
+            if (trollCount > 5) {
+               introButton.innerText = messages[trollCount];
+            }
+            const x = random(introWidth, window.innerWidth - introWidth);
+            const y = random(introHeight, window.innerHeight - introHeight);
+            introButton.style.left = `${x}px`;
+            introButton.style.top = `${y}px`;
+            console.log(++trollCount);
+         }
+         introButton.addEventListener('mouseenter', handleHover)
+      })
+   }
+   async function init () {
+      await startIntro();
+      console.log('chalo bhai ab');
+      
+      introText.classList.add("hidden");
+      introButton.classList.remove("hidden");
+
+      await trollButtonSection();
+
+      introButton.classList.add("hidden");
+      container.classList.add('visible');
+      card.classList.remove('hidden');
+
+
+      letters.forEach((letter) => {
+         
+         const randAngle = Math.floor(random(-16, 16));
+         const delay = Math.random() * 0.25;
+         letter.style.setProperty("--angle", `${randAngle}deg`);
+         letter.style.setProperty("animation-delay", `${delay}s`);
+      })
+   }
+   init();
+</script>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+  }
+
+  #bug {
+    position: absolute;
+    font-size: 32px;
+    offset-rotate: auto 90deg;
+    animation: crawl 15s ease-in-out 1 forwards;
+  }
+
+  @keyframes crawl {
+    0% { offset-distance: 0%; }
+    40% { offset-distance: 45%; }
+    60% { offset-distance: 45%; }
+    100%   { offset-distance: 100%; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="bug">🐞</div>
+
+  <script>
+    const bug = document.getElementById("bug");
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const rand = (min, max) => Math.random() * (max - min) + min;
+
+    const startY = rand(50, h - 50);
+    const ctrl1X = rand(w * 0.2, w * 0.4);
+    const ctrl1Y = rand(0, h);
+    const ctrl2X = rand(w * 0.4, w * 0.);
+    const ctrl2Y = rand(0, h);
+    const endY   = rand(50, h - 50);
+
+    bug.style.offsetPath = `path("M 0 ${startY} C ${ctrl1X} ${ctrl1Y}, ${ctrl2X} ${ctrl2Y}, ${w} ${endY}")`;
+
+    bug.addEventListener("animationend", () => bug.remove());
+  </script>
+
+</body>
+</html>
