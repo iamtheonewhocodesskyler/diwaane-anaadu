@@ -451,6 +451,9 @@
       })
    }
    async function init () {
+      const isMobile = window.matchMedia("(pointer: coarse) and (hover: none)").matches;
+      if (isMobile) return;
+      
       await startIntro();
       console.log('chalo bhai ab');
       
