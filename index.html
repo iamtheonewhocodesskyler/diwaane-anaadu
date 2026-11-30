@@ -452,7 +452,10 @@
    }
    async function init () {
       const isMobile = window.matchMedia("(pointer: coarse) and (hover: none)").matches;
-      if (isMobile) return;
+      if (isMobile) {
+         alert("Jaada shaane mat bano merko sab pate he");
+         return;
+      }
       
       await startIntro();
       console.log('chalo bhai ab');
