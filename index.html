@@ -446,6 +446,7 @@
          ]
          shuffle(messages);
          const handleHover = () => {
+            console.log(++trollCount);
             if (trollCount == maxTroll) {
                introButton.innerText = "okay okay okay you win...";
                introButton.removeEventListener('mouseenter', handleHover);
@@ -462,7 +463,6 @@
             const y = random(introHeight + padding, window.innerHeight - introHeight);
             introButton.style.left = `${x}px`;
             introButton.style.top = `${y}px`;
-            console.log(++trollCount);
          }
          introButton.addEventListener('mouseenter', handleHover)
       })
