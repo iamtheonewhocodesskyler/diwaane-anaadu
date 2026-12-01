@@ -391,8 +391,6 @@
          console.log("We will do", maxTroll);
 
          let trollCount = 0;
-         const introWidth = introButton.offsetWidth;
-         const introHeight = introButton.offsetHeight;
          let messages = [
             "blehh :P",
             "HAHAHHAHAH",
@@ -456,8 +454,11 @@
             if (trollCount > 5) {
                introButton.innerText = messages[trollCount];
             }
-            const x = random(introWidth, window.innerWidth - introWidth);
-            const y = random(introHeight, window.innerHeight - introHeight);
+            const padding = 50;
+            const introWidth = introButton.offsetWidth + padding;
+            const introHeight = introButton.offsetHeight + padding;
+            const x = random(introWidth + padding, window.innerWidth - introWidth);
+            const y = random(introHeight + padding, window.innerHeight - introHeight);
             introButton.style.left = `${x}px`;
             introButton.style.top = `${y}px`;
             console.log(++trollCount);
