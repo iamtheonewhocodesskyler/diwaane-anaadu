@@ -217,6 +217,8 @@
       #intro-button {
          position: absolute;
          visibility: visible;
+         white-space: nowrap;
+         width: fit-content;
       }
 
       .visible {
@@ -253,7 +255,7 @@
          <div class="content">
             <div class="text">
                Hello aarna,
-               I love you so, so, so much Aarna Thakur my sweet, my love, my baby, my darling. You mean the whole world to me. And today marks the three months of you meaning that to me.
+               I love you so, so, so much Aarna Thakur my sweet, my love, my baby, my darling. You mean the whole world to me. And today marks the four months of you meaning that to me.
                You're a gift to this world. The energy, the light that you bring. A gift that is so precious to me. So precious to me, but just as much precious on its own. 
                I wanted to do so much stuff for here for you, my jaan but I could only manage this in time since yesterday :P
                I mean what can we say but laugh? That's what we do.
@@ -423,12 +425,25 @@
             "ye shakal dikhaegi surendra maam ko?",
             "ye shakal dikhaegi vijender sir ko?",
             "ye shakal dikhaegi kishu ko?",
+            "ye shakal dikhaegi naval sir ko?",
             "AA NA PLEASE ☹️☹️☹️",
             "mere paas nahi aa rahe aap 💔💔",
             "me ro dunga",
             "\'teri aisi ki taisi\'",
             "kya hogya minerju",
-            "hi baby"
+            "hi baby",
+            "tu mountain dew hi pee",
+            "tu mirinda hi pee",
+            "this shit a joke to u?",
+            "kam nashe kar",
+            "kam chocolate kha",
+            "naval sir hi bulaunga thar me",
+            "aaj tak mouse nahi chalaya?",
+            "how to use mouse 101",
+            "meow",
+            "rawr",
+            "ooo click it, ditto",
+            "click karne pe hug mileegi :P"
          ]
          shuffle(messages);
          const handleHover = () => {
@@ -452,11 +467,7 @@
    }
    async function init () {
       const isMobile = window.matchMedia("(pointer: coarse) and (hover: none)").matches;
-      if (isMobile) {
-         alert("Jaada shaane mat bano merko sab pate he");
-         return;
-      }
-      
+      if (isMobile) return;
       await startIntro();
       console.log('chalo bhai ab');
       
