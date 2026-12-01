@@ -314,7 +314,8 @@
 
    let playingCat = false;
    billiAudio.addEventListener('ended', (e) => {
-      guitarCat.src = "guitarcat.png"
+      guitarCat.src = "guitarcat.png";
+      playingCat = false;
    })
 
    guitarCat.addEventListener('click', (e) => {
